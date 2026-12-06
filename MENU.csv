@@ -7,7 +7,7 @@ Item ID,Name,Category,Allergens,Price,Available
 6,Matcha Latte,Tea Drinks,Milk,5.45,Yes
 7,Ham Sandwhich,Bakery,"Milk, Wheat",8.75,Yes
 8,Jasmine Tea,Tea Drinks,None,4.5,Yes
-9,Hot Chocolate,Other Drinks,Milk,4.65,Yes
+9,Hot Chocolate,Other Drinks,Milk,4.55,Yes
 10,Lemonade,Other Drinks,None,3.5,Yes
 11,Butter Croissant,Bakery,"Milk, Wheat",6.85,Yes
 12,Chocolate Croissant,Bakery,"Milk, Wheat, Eggs",4.5,Yes
@@ -15,7 +15,6 @@ Item ID,Name,Category,Allergens,Price,Available
 14,Cheese Cake,Dessert,"Milk, Wheat, Eggs",9.75,Yes
 15,Matcha Cake,Dessert,"Milk, Wheat, Eggs",9.75,Yes
 16,Chocolate Cake,Dessert,"Milk, Wheat, Eggs",9.75,No
-17,Tiramisu,Dessert,"Milk, Wheat, Eggs",11.25,Yes
 18,Orange Juice,Other Drinks,None,4.25,Yes
 19,Fruit Tea,Tea Drinks,None,10.75,No
 20,Bagel,Bakery,Wheat,7.35,No

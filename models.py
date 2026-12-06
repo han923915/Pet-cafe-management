@@ -2,12 +2,13 @@ import csv
 
 #menustorage for manage products
 class MenuStorage():
-    FILENAME = "MENU.csv"
-
     def get_all_records(self):
         items = []
         with open('MENU.csv','r',newline='') as file:
             menu_data = csv.reader(file)
+
+            #skip the header row of the csv file.
+            #reference: https://evanhahn.com/python-skip-header-csv-reader/
             next(menu_data)
             for row in menu_data:
                 items.append(row)
@@ -86,9 +87,10 @@ class OrderStorage():
 
     def save_record(self,record):
         orders = self.get_all_records()
-        order_id = record[0][0]
+        first_row = record[0]
+        order_id = first_row[0]
 
-        if self.get_record(order_id) == []:
+        if self.get_record(order_id) == 0:
             for row in record:
                 orders.append(row)
 

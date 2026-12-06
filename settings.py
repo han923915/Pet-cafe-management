@@ -13,23 +13,13 @@ ORDER_HEIGHT = 750
 
 #colours
 BG = "#FFF8EF"
-PANEL_BG = "#FFFFFF"
-SECONDARY_BG = "#EBD8C3"
 BUTTON_BG = "#D9A38F"
-BUTTON_ACTIVE = "#E8BDA9"
 HEADING = "#543B30"
 TEXT = "#694D3F"
-BORDER = "#DCCAB7"
-SUCCESS = "#52765A"
-ERROR = "#A84F49"
+
 
 #font
 TITLE_FONT = ("Helvetica", 26, "bold")
 HEADING_FONT = ("Helvetica", 18, "bold")
 BODY_FONT = ("Helvetica", 13)
 BUTTON_FONT = ("Helvetica", 12, "bold")
-SMALL_FONT = ("Helvetica", 11)
-
-#layout
-PAD_X = 15
-PAD_Y = 10
