@@ -90,20 +90,15 @@ class OrderStorage():
         first_row = record[0]
         order_id = first_row[0]
 
-        if self.get_record(order_id) == 0:
-            for row in record:
-                orders.append(row)
-
-        else:
-            new_orders = []
-            for row in orders:
-                if row[0]!=order_id:
-                    new_orders.append(row)
-
-            for row in record:
+        new_orders = []
+        for row in orders:
+            if row[0]!=order_id:
                 new_orders.append(row)
 
-            orders = new_orders
+        for row in record:
+            new_orders.append(row)
+
+        orders = new_orders
 
         with open('ORDERS.csv','w',newline='') as file:
             writer = csv.writer(file)
