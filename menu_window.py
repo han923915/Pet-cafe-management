@@ -20,7 +20,7 @@ class MenuWindow(tk.Toplevel):
         label.config(font=s.TITLE_FONT)
         label.grid(row=0, column=0, pady=12)
 
-        menu_table = tk.Frame(self, width=900)
+        menu_table = tk.Frame(self)
         menu_table.grid(row=1, column=0)
 
         scrollbarx = tk.Scrollbar(menu_table, orient=tk.HORIZONTAL)
@@ -99,10 +99,6 @@ class MenuWindow(tk.Toplevel):
         import_button = tk.Button(buttons, text="Import CSV",
                                   command=self.import_menu)
         import_button.grid(row=0, column=4, padx=5)
-        refresh_button = tk.Button(buttons, text="Refresh",
-                                   command=self.refresh)
-        refresh_button.grid(row=0, column=5, padx=5)
-
 
 
     def on_select(self,event):

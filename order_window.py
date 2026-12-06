@@ -146,12 +146,13 @@ class OrderWindow(tk.Toplevel):
         history_label.config(font=s.HEADING_FONT)
         history_label.pack(side=tk.TOP)
 
-        self.history_tree = ttk.Treeview(history_frame, columns=["id", "quantity", "total", "status"],
+        self.history_tree = ttk.Treeview(history_frame, columns=["id", "name", "quantity", "subtotal", "status"],
                                          selectmode="browse")
 
         self.history_tree.heading("id", text="Order ID")
-        self.history_tree.heading("quantity", text="Total Items")
-        self.history_tree.heading("total", text="Total Price")
+        self.history_tree.heading("name", text="Name")
+        self.history_tree.heading("quantity", text="Quantity")
+        self.history_tree.heading("subtotal", text="Subtotal")
         self.history_tree.heading("status", text="Status")
 
         self.history_tree.pack(fill=tk.BOTH, expand=1, padx=10, pady=5)
@@ -213,12 +214,6 @@ class OrderWindow(tk.Toplevel):
 
         name = item[1]
         price = float(item[4])
-        for row in self.current_order:
-            if row[0] == item_id and row[3] == price:
-                row[2] = row[2] + quantity
-                row[4] = row[2] * row[3]
-                self.refresh_order()
-                return
 
         subtotal = quantity * price
         self.current_order.append([item_id, name, quantity, price, subtotal])
@@ -289,7 +284,7 @@ class OrderWindow(tk.Toplevel):
             messagebox.showwarning("Empty Order", "Please add at least one item.")
             return
 
-        if self.order_id:
+        if not self.order_id:
             self.order_id = self.get_new_id()
 
         records = []
@@ -317,21 +312,8 @@ class OrderWindow(tk.Toplevel):
         for row in self.history_tree.get_children():
             self.history_tree.delete(row)
 
-        orders = {}
-
         for row in self.order_storage.get_all_records():
-            order_id = row[0]
-
-            if order_id not in orders:
-                orders[order_id] = [0, 0, row[6]]
-
-            order = orders[order_id]
-            orders[0] = orders[0] + int(row[3])
-            orders[1] = orders[1] + float(row[5])
-
-        for order_id in orders:
-            order = orders[order_id]
-            values = [order_id, order[0], "$" + str(order[1]), order[2]]
+            values = [row[0], row[2], row[3], row[5], row[6]]
             self.history_tree.insert("", "end", values=values)
 
     def edit_order(self):
