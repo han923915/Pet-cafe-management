@@ -23,9 +23,11 @@ class MenuWindow(tk.Toplevel):
         menu_table = tk.Frame(self)
         menu_table.grid(row=1, column=0)
 
+#add scrollbars 
         scrollbarx = tk.Scrollbar(menu_table, orient=tk.HORIZONTAL)
         scrollbary = tk.Scrollbar(menu_table, orient=tk.VERTICAL)
 
+#show information for each menu item
         self.tree = ttk.Treeview(menu_table, columns=("item_id","name","category","allergens","price","available"),
                                  selectmode="browse",yscrollcommand=scrollbary.set, xscrollcommand=scrollbarx.set)
 
@@ -34,6 +36,7 @@ class MenuWindow(tk.Toplevel):
         scrollbarx.config(command=self.tree.xview)
         scrollbarx.pack(side=tk.BOTTOM, fill=tk.X)
 
+#set the name of each column
         self.tree.heading("item_id",text="Item ID",anchor=tk.W)
         self.tree.heading("name",text="Name",anchor=tk.W)
         self.tree.heading("category",text="Category",anchor=tk.W)
@@ -41,6 +44,7 @@ class MenuWindow(tk.Toplevel):
         self.tree.heading("price",text="Price",anchor=tk.W)
         self.tree.heading("available",text="Available",anchor=tk.W)
 
+#give each column space for content
         self.tree.column('#0',stretch=tk.NO,minwidth=0,width=0)
         self.tree.column('#1',stretch=tk.NO,minwidth=0,width=80)
         self.tree.column('#2',stretch=tk.NO,minwidth=0,width=180)
@@ -117,6 +121,7 @@ class MenuWindow(tk.Toplevel):
                 self.data['Price'].dataentry.set(record[4])
                 self.data['Available'].dataentry.set(record[5])
 
+#collect information entered by user
     def add_item(self):
         record = [
             self.data['Item ID'].get(),
@@ -127,6 +132,7 @@ class MenuWindow(tk.Toplevel):
             self.data['Available'].get()
         ]
 
+#save the items, update table and clear fields
         self.storage.save_record(record)
         self.refresh()
         self.reset()
@@ -158,20 +164,22 @@ class MenuWindow(tk.Toplevel):
                 self.data['Available'].get()
             ]
 
+#save changes and update table
             self.storage.save_record(record)
             self.refresh()
             self.reset()
 
     def delete_selected(self):
         if self.selected:
+#ask user before deleting item 
             response = messagebox.askyesno("Delete Item", "Are you sure you want to delete this item?")
-
+#only continue if user says yes
             if response:
                 for idx in self.selected:
                     record_id = self.tree.item(idx)['values'][0]
                     self.storage.delete_record(str(record_id))
                     self.tree.delete(idx)
-
+#clear the selection and input fields
                 self.selected = []
                 self.reset()
 

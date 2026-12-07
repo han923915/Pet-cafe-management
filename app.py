@@ -3,6 +3,7 @@ import settings as s
 from order_window import OrderWindow
 from menu_window import MenuWindow
 
+#create main window and show the cafe name at the top
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -22,6 +23,7 @@ class App(tk.Tk):
         subtitle.config(font=s.BODY_FONT)
         subtitle.pack(pady=15)
 
+#buttons for opening two management windows and close application
         tk.Button(self, text="Menu Management", command=self.open_menu,
                   font=s.BUTTON_FONT, bg=s.BUTTON_BG, fg=s.HEADING).pack(ipadx=10, ipady=5, pady=10)
         tk.Button(self, text="Order Management", command=self.open_orders,
@@ -29,6 +31,7 @@ class App(tk.Tk):
         tk.Button(self, text="Exit", command=self.quit,
                   font=s.BUTTON_FONT, bg=s.BUTTON_BG, fg=s.HEADING).pack(ipadx=10, ipady=5, pady=10)
 
+#open the menu management and order management window
     def open_menu(self):
         MenuWindow(self)
 

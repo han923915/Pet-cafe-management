@@ -14,6 +14,7 @@ class OrderWindow(tk.Toplevel):
         self.geometry("1200x850")
         self.configure(bg=s.BG)
 
+#set up menu and order storage
         self.menu_storage = MenuStorage()
         self.order_storage = OrderStorage()
         self.current_order = []
@@ -41,6 +42,7 @@ class OrderWindow(tk.Toplevel):
         content.grid_rowconfigure(0, weight=1)
         content.grid_rowconfigure(1, weight=1)
 
+#menu section on the left
         menu_frame = tk.Frame(content)
         menu_frame.config(bg=s.BG)
         menu_frame.grid(row=0, column=0, sticky=tk.W+tk.E+tk.N+tk.S, padx=5, pady=5)
@@ -49,7 +51,8 @@ class OrderWindow(tk.Toplevel):
         menu_label.config(bg=s.BG, fg=s.HEADING)
         menu_label.config(font=s.HEADING_FONT)
         menu_label.pack(side=tk.TOP)
-    
+
+#create a table for available menu items
         self.menu_tree = ttk.Treeview(menu_frame, columns=["id", "name", "price"],
                                       selectmode="browse")
 
@@ -75,6 +78,7 @@ class OrderWindow(tk.Toplevel):
         tk.Button(menu_frame, text="Refresh Menu", command=self.refresh_menu,
                   font=s.BUTTON_FONT, bg=s.BUTTON_BG, fg=s.HEADING).pack(ipadx=10, ipady=5, pady=5)
 
+# order section on the right
         order_frame = tk.Frame(content)
         order_frame.config(bg=s.BG)
         order_frame.grid(row=0, column=1, sticky=tk.W+tk.E+tk.N+tk.S, padx=5, pady=5)
@@ -137,6 +141,7 @@ class OrderWindow(tk.Toplevel):
         tk.Button(save_buttons, text="New Order", command=self.new_order,
                   font=s.BUTTON_FONT, bg=s.BUTTON_BG, fg=s.HEADING).pack(side=tk.LEFT, ipadx=10, ipady=5, padx=5)
 
+#order history at the bottom
         history_frame = tk.Frame(content)
         history_frame.config(bg=s.BG)
         history_frame.grid(row=1, column=0, columnspan=2, sticky=tk.W+tk.E+tk.N+tk.S, padx=5, pady=5)
@@ -176,6 +181,7 @@ class OrderWindow(tk.Toplevel):
             if item[5] == "Yes":
                 self.menu_tree.insert("", "end", values=[item[0], item[1], item[4]])
 
+#make sure that the quantity is valid positive number
     def get_quantity(self):
         try:
             quantity = int(self.quantity.get())
@@ -212,9 +218,11 @@ class OrderWindow(tk.Toplevel):
             self.refresh_menu()
             return
 
+#get the name and price of selected item
         name = item[1]
         price = float(item[4])
 
+#calculate the subtotal and add item to order
         subtotal = quantity * price
         self.current_order.append([item_id, name, quantity, price, subtotal])
         self.refresh_order()
@@ -222,6 +230,7 @@ class OrderWindow(tk.Toplevel):
     def refresh_order(self):
         for row in self.order_tree.get_children():
             self.order_tree.delete(row)
+#start at 0 before adding up prices
         total = 0
 
         for index, item in enumerate(self.current_order):
@@ -245,6 +254,7 @@ class OrderWindow(tk.Toplevel):
         if not quantity:
             return
 
+#update quantity and calculate new subtotal
         for index, item in enumerate(self.current_order):
             if str(index) == row_id:
                 item[2] = quantity
@@ -261,6 +271,7 @@ class OrderWindow(tk.Toplevel):
             messagebox.showwarning("No Selection", "Please enter a Row ID.")
             return
 
+#remove selected item from current order
         for index, item in enumerate(self.current_order):
             if str(index) == row_id:
                 del self.current_order[index]
@@ -269,6 +280,7 @@ class OrderWindow(tk.Toplevel):
             
         messagebox.showwarning("Invalid Row ID", "Please enter a valid Row ID")
 
+#find the largest order id and add 1 for the next order
     def get_new_id(self):
         highest_id = 0
 
@@ -283,7 +295,8 @@ class OrderWindow(tk.Toplevel):
         if not self.current_order:
             messagebox.showwarning("Empty Order", "Please add at least one item.")
             return
-
+        
+#use the same order id for all items in one order
         if not self.order_id:
             self.order_id = self.get_new_id()
 
@@ -305,6 +318,7 @@ class OrderWindow(tk.Toplevel):
 
         messagebox.showinfo("Success", "Order saved successfully.")
 
+#update history and start new order
         self.refresh_history()
         self.new_order()
 
@@ -318,6 +332,8 @@ class OrderWindow(tk.Toplevel):
 
     def edit_order(self):
         order_id = self.history_id.get()
+
+#make sure user entered an order id
         if not order_id:
             messagebox.showwarning("No Selection", "Please enter an Order ID.")
             return
@@ -333,7 +349,7 @@ class OrderWindow(tk.Toplevel):
                 float(row[4]),
                 float(row[5])
             ])
-
+#all items in same order have the same status
         if records:
             self.status.set(records[0][6])
         self.refresh_order()
@@ -352,7 +368,7 @@ class OrderWindow(tk.Toplevel):
             if self.order_id == order_id:
                 self.new_order()
             self.refresh_history()
-
+#reset everything for a new order
     def new_order(self):
         self.current_order = []
         self.order_id = None
